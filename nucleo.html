@@ -12,8 +12,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/icona.svg" type="image/svg+xml"><link rel="icon" href="img/icona-32.png" sizes="32x32"><link rel="apple-touch-icon" href="img/icona-180.png">
 <script>(function(d,m){d.classList.add('js');try{m=+localStorage.getItem('materia')||0}catch(e){}if(m>0&&m<=1){d.style.setProperty('--m',m);if(m>=.56)d.classList.add('chiaro')}})(document.documentElement,0)</script>
-<link rel="stylesheet" href="css/sito.css?v=8104a715">
-<script defer src="js/materia.js?v=9aaf3d9b"></script><script defer src="js/vivo.js?v=5abbef04"></script>
+<link rel="stylesheet" href="css/sito.css?v=140bd54a">
+<script defer src="js/materia.js?v=44cf020b"></script><script defer src="js/vivo.js?v=306a5993"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "NUCLEO", "applicationCategory": "MultimediaApplication", "operatingSystem": "macOS 11", "softwareVersion": "1.5.0", "url": "https://tsraudio.it/nucleo.html", "image": "https://tsraudio.it/img/og.jpg", "publisher": {"@type": "Organization", "name": "TSR AUDIO"}}</script>
 </head>
 <body>
@@ -36,13 +36,13 @@
     <p class="guida">NUCLEO sta in fondo al mix bus: alza i passaggi piani, porta su il volume e toglie i picchi senza tirare giù il resto. È in arrivo per macOS, in VST3, AU e AAX.</p>
     <div class="azioni"><a class="tasto" href="#comandi">Prova i comandi</a><a class="rigo" href="index.html#ombra">Senti la differenza</a></div>
   </div>
-  <div class="foto"><img src="img/testata_n_1000.webp" srcset="img/testata_n_1000.webp 1000w, img/testata_n.webp 2000w" sizes="(max-width:900px) 100vw, 60vw" width="2000" height="2000" alt="Il cursore di Spinta in metallo satinato, accanto al pozzo nero della manopola con le stelle accese" fetchpriority="high"><img class="p" src="img/testata_p_1000.webp" srcset="img/testata_p_1000.webp 1000w, img/testata_p.webp 2000w" sizes="(max-width:900px) 100vw, 60vw" width="2000" height="2000" alt=""></div>
+  <div class="foto"><img src="img/testata_n_1000.webp" srcset="img/testata_n_1000.webp 1000w, img/testata_n.webp 2000w" sizes="(max-width:900px) 100vw, 60vw" width="2000" height="2000" alt="Il cursore di Push in metallo satinato, accanto al pozzo nero della manopola con le stelle accese" fetchpriority="high"><img class="p" src="img/testata_p_1000.webp" srcset="img/testata_p_1000.webp 1000w, img/testata_p.webp 2000w" sizes="(max-width:900px) 100vw, 60vw" width="2000" height="2000" alt=""></div>
 </section>
 
 <section class="blocco pagina" id="comandi" aria-labelledby="titolo-comandi">
   <div class="capo">
     <h2 id="titolo-comandi">Muovi un comando e guarda che cosa fa.</h2>
-    <p class="guida">Questa è l'interfaccia di NUCLEO 1.5.0. Usa i tasti qui accanto, oppure fai da te: trascina su e giù, tieni Maiusc per andare più fine, doppio clic per tornare al valore iniziale. I misuratori seguono un brano di prova passato dal plugin; qui non si sente audio.</p>
+    <p class="guida">Questa è l'interfaccia di NUCLEO 1.5.0, con le voci in inglese. Usa i tasti qui accanto, oppure fai da te: trascina su e giù, tieni Maiusc per andare più fine, doppio clic per tornare al valore iniziale. I misuratori seguono un brano di prova passato dal plugin; qui non si sente audio.</p>
   </div>
   <div class="comandi" data-comandi>
     <div class="strumento">
@@ -50,15 +50,15 @@
       <div class="vivo"><button class="prova" type="button"><span>Tocca per provare</span></button></div>
     </div>
     <ol>
-      <li><h3>Character</h3><p>La manopola grande, da Pulito a Denso. Alza i passaggi piani e tiene i forti, su tre bande. Vicino a Denso, nel nero attorno all&#39;anello, si accendono le stelle.</p><button type="button" aria-pressed="false" data-porta='["character", 1, 0.5]'>Porta a 100</button></li>
-      <li><h3>Spinta</h3><p>Quanto forte esce il mix, da 0 a 12 dB. I picchi li toglie OMBRA; il limiter interviene solo dove serve.</p><button type="button" aria-pressed="false" data-porta='["push", 9, 3]'>Alza a 9 dB</button></li>
-      <li><h3>Tetto</h3><p>Il picco vero massimo in uscita, da −3 a 0 dBTP.</p><button type="button" aria-pressed="false" data-porta='["ceiling", -1, -0.1]'>Scendi a −1</button></li>
-      <li><h3>Bassi, Medi, Aria</h3><p>Equalizzatore di ±6 dB a 182 Hz, 642 Hz e 9,6 kHz.</p><button type="button" aria-pressed="false" data-porta='["eqHigh", 2, 0]'>Aria a +2</button></li>
-      <li><h3>Largo</h3><p>La larghezza del mix, da 0 a 200 %. Sopra il 100 % i bassi restano dove sono.</p><button type="button" aria-pressed="false" data-porta='["width", 130, 100]'>Apri a 130 %</button></li>
-      <li><h3>Salto</h3><p>Nelle strofe il master fa un passo indietro, così il ritornello cresce senza finire contro il limiter. Impara la forma del brano mentre suona.</p><button type="button" aria-pressed="false" data-porta='["salto", 2, 0]'>Metti 2 dB</button></li>
-      <li><h3>Pareggia</h3><p>Riporta l&#39;uscita al volume dell&#39;ingresso, per giudicare il suono e non il volume.</p><button type="button" aria-pressed="false" data-porta='["match", true, false]'>Accendi</button></li>
-      <li><h3>Consegna</h3><p>La copia per il mastering: stesso suono, Spinta a zero, picco vero sotto −3 dBTP.</p><button type="button" aria-pressed="false" data-porta='["consegna", true, false]'>Accendi</button></li>
-      <li><h3>Il fader del logo</h3><p>Fonde i due materiali della finestra, e si ferma dove vuoi. Qui muove anche il sito.</p><button type="button" aria-pressed="false" data-porta='["materia", 1, 0]'>Vai al platino</button></li>
+      <li><h3>Character</h3><p>La manopola grande, da Clean (pulito) a Dense (denso). Alza i passaggi piani e tiene i forti, su tre bande. Vicino a Dense, nel nero attorno all&#39;anello, si accendono le stelle.</p><button type="button" aria-pressed="false" data-porta='["character", 1, 0.5]'>Porta a 100</button></li>
+      <li><h3>Push</h3><p>La spinta: quanto forte esce il mix, da 0 a 12 dB. I picchi li toglie OMBRA; il limiter interviene solo dove serve.</p><button type="button" aria-pressed="false" data-porta='["push", 9, 3]'>Alza a 9 dB</button></li>
+      <li><h3>Ceiling</h3><p>Il tetto: il picco vero massimo in uscita, da −3 a 0 dBTP.</p><button type="button" aria-pressed="false" data-porta='["ceiling", -1, -0.1]'>Scendi a −1</button></li>
+      <li><h3>Low, Mid, Air</h3><p>Equalizzatore di ±6 dB su bassi (182 Hz), medi (642 Hz) e aria (9,6 kHz).</p><button type="button" aria-pressed="false" data-porta='["eqHigh", 2, 0]'>Air a +2</button></li>
+      <li><h3>Width</h3><p>La larghezza del mix, da 0 a 200 %. Sopra il 100 % i bassi restano dove sono.</p><button type="button" aria-pressed="false" data-porta='["width", 130, 100]'>Apri a 130 %</button></li>
+      <li><h3>Lift</h3><p>Il salto del ritornello: nelle strofe il master fa un passo indietro, così il ritornello cresce senza finire contro il limiter. Impara la forma del brano mentre suona.</p><button type="button" aria-pressed="false" data-porta='["salto", 2, 0]'>Metti 2 dB</button></li>
+      <li><h3>Match</h3><p>Pareggia i volumi: riporta l&#39;uscita al volume dell&#39;ingresso, per giudicare il suono e non il volume.</p><button type="button" aria-pressed="false" data-porta='["match", true, false]'>Accendi</button></li>
+      <li><h3>Premaster</h3><p>La copia da consegnare al mastering: stesso suono, Push a zero, picco vero sotto −3 dBTP.</p><button type="button" aria-pressed="false" data-porta='["consegna", true, false]'>Accendi</button></li>
+      <li><h3>Il fader del logo</h3><p>Fonde i due materiali della finestra, e si ferma dove vuoi. Qui muove anche il sito.</p><button type="button" aria-pressed="false" data-porta='["materia", 1, 0]'>Vai al bianco</button></li>
     </ol>
   </div>
 </section>
@@ -72,19 +72,19 @@
       <div class="azioni"><a class="tasto cavo" href="index.html#ombra">Ascoltala sul campo</a></div>
     </div>
   </div>
-  <ol class="percorso" aria-label="Il percorso del suono dentro NUCLEO"><li>Ingresso</li><li>Equalizzatore</li><li>Character</li><li>Salto</li><li>Spinta</li><li>Basso a parte</li><li>Clip bassi</li><li class=qui>OMBRA</li><li>Limiter a picco vero</li><li>Uscita</li><li>Controllo finale del tetto</li><li>Pareggia</li></ol>
+  <ol class="percorso" aria-label="Il percorso del suono dentro NUCLEO"><li>Ingresso</li><li>Equalizzatore</li><li>Character</li><li>Lift</li><li>Push</li><li>Basso a parte</li><li>Clip bassi</li><li class=qui>OMBRA</li><li>Limiter a picco vero</li><li>Uscita</li><li>Controllo finale del tetto</li><li>Match</li></ol>
 </section>
 
 <section class="blocco pagina" aria-labelledby="titolo-materiali">
   <div class="capo">
     <h2 id="titolo-materiali">Due materiali, e la loro fusione.</h2>
-    <p class="guida">Il pannello non è un disegno: ogni superficie è calcolata punto per punto, da misure pubblicate dei materiali veri. Il fader del logo passa dall'uno all'altro.</p>
+    <p class="guida">Il pannello non è un disegno: è reso in 3D, superficie per superficie. Il fader del logo passa da un materiale all'altro e si ferma dove vuoi.</p>
   </div>
   <div class="materiali">
     <figure><div class="foto"><img src="img/manopola_n_1200.webp" srcset="img/manopola_n_1200.webp 1200w, img/manopola_n.webp 2400w" sizes="(max-width:900px) 124vw, 90vw" width="2400" height="1290" alt="La manopola Character da vicino, con le stelle accese sul bordo" loading="lazy" decoding="async"><img class="p" src="img/manopola_p_1200.webp" srcset="img/manopola_p_1200.webp 1200w, img/manopola_p.webp 2400w" sizes="(max-width:900px) 124vw, 90vw" width="2400" height="1290" alt="" loading="lazy" decoding="async"></div>
-      <figcaption><h3>Nanotubi di carbonio</h3>Il pozzo attorno alla manopola restituisce tre millesimi della luce che riceve. È il nero su cui si accendono le stelle.</figcaption></figure>
+      <figcaption><h3>Nanotubi di carbonio</h3>Il nero attorno alla manopola non rimanda quasi luce. È lì che si accendono le stelle.</figcaption></figure>
     <figure><div class="foto"><img src="img/spigolo_n_1200.webp" srcset="img/spigolo_n_1200.webp 1200w, img/spigolo_n.webp 2400w" sizes="(max-width:900px) 124vw, 90vw" width="2400" height="1290" alt="Lo spigolo del pannello con lo smusso fresato e il logo TSR AUDIO" loading="lazy" decoding="async"><img class="p" src="img/spigolo_p_1200.webp" srcset="img/spigolo_p_1200.webp 1200w, img/spigolo_p.webp 2400w" sizes="(max-width:900px) 124vw, 90vw" width="2400" height="1290" alt="" loading="lazy" decoding="async"></div>
-      <figcaption><h3>Platino-iridio</h3>Novanta parti di platino e dieci di iridio, la lega del vecchio chilogrammo campione. Colore preso da una misura della lega, sabbiatura di 0,04 mm, smussi fresati.</figcaption></figure>
+      <figcaption><h3>Ceramica bianca</h3>Opaca e colorata in tutto lo spessore, con una grana finissima. Sulla manopola restano appena visibili le righe del tornio.</figcaption></figure>
   </div>
 </section>
 
@@ -93,7 +93,7 @@
     <h2 id="titolo-misure">Che cosa abbiamo misurato.</h2>
     <p class="guida">I numeri dicono quanto resta fedele al mix; se ti piace lo decidono le tue orecchie. Il confronto in prima pagina è con un limiter classico: stesso brano spinto di 8 dB, stesso volume d'ascolto.</p>
   </div>
-  <table class="tavola"><tbody><tr><th scope="row">Un 808 lungo spinto di 8 dB: quanto scende il resto del mix</th><td>−0,4 dB</td></tr><tr><th scope="row">Un basso da solo spinto di 6 dB: distorsione</th><td>−108 dB</td></tr><tr><th scope="row">Due note di basso insieme, spinte di 6 dB: sporco sui medi, caso peggiore</th><td>−35 dB</td></tr><tr><th scope="row">Volume del mix di prova da Character 0 a Character 100, con Spinta 3</th><td>da −15,0 a −11,7 LUFS</td></tr><tr><th scope="row">Carico su un core di M2 Max a 48, 96 e 192 kHz</th><td>7, 13 e 30 %</td></tr></tbody></table>
+  <table class="tavola"><tbody><tr><th scope="row">Un 808 lungo spinto di 8 dB: quanto scende il resto del mix</th><td>−0,4 dB</td></tr><tr><th scope="row">Un basso da solo spinto di 6 dB: distorsione</th><td>−108 dB</td></tr><tr><th scope="row">Due note di basso insieme, spinte di 6 dB: sporco sui medi, caso peggiore</th><td>−35 dB</td></tr><tr><th scope="row">Volume del mix di prova da Character 0 a Character 100, con Push a 3 dB</th><td>da −15,0 a −11,7 LUFS</td></tr><tr><th scope="row">Carico su un core di M2 Max a 48, 96 e 192 kHz</th><td>7, 13 e 30 %</td></tr></tbody></table>
 </section>
 
 <section class="blocco pagina" aria-labelledby="titolo-limiti">
@@ -101,8 +101,8 @@
     <h2 id="titolo-limiti">Quando chiedergli meno.</h2>
     <div class="testo">
       <p class="guida">Oltre −6 LUFS il danno si sente con qualunque limiter: NUCLEO ne fa meno, non zero.</p>
-      <p class="guida">Una nota pura da sola, un flauto o un 808 senza mix attorno, spinta di 6 dB si sporca più che dentro un brano.</p>
-      <p class="guida">Salto ha bisogno della posizione del trasporto e di un primo ascolto del brano. E con la Spinta alta serve un buffer da almeno 64 campioni a 48 kHz.</p>
+      <p class="guida">Una nota pura da sola, un flauto o un 808 senza mix attorno, con 6 dB di Push si sporca più che dentro un brano.</p>
+      <p class="guida">Lift ha bisogno della posizione del trasporto e di un primo ascolto del brano. E con Push alto serve un buffer da almeno 64 campioni a 48 kHz.</p>
     </div>
   </div>
 </section>
@@ -121,7 +121,7 @@
 
 <section class="blocco pagina" aria-labelledby="titolo-domande">
   <h2 id="titolo-domande">Domande</h2>
-  <div class="domande"><details><summary>Posso tenerlo sul bus mentre registro?</summary><p>Sì. Il ritardo è di 3,1 ms a 48 kHz, uguale con qualunque regolazione, e il DAW lo compensa.</p></details><details><summary>Con Character a 0 il suono cambia?</summary><p>Da Character no: quello che esce è identico a quello che entra. Lavorano solo gli altri comandi, se li usi.</p></details><details><summary>È per il mix o per il master?</summary><p>Per tutti e due. Sul mix bus lo tieni mentre mixi. Quando il brano va da chi fa il mastering accendi Consegna: stesso suono, Spinta a zero, picco vero sotto −3 dBTP. I tuoi valori tornano quando la spegni.</p></details><details><summary>Funziona su Windows?</summary><p>Non ancora. NUCLEO è per macOS 11 o successivo, su Apple silicon e Intel, in VST3, AU e AAX.</p></details><details><summary>Quanto costa e quando esce?</summary><p>È in arrivo, e il prezzo lo diciamo il giorno dell'uscita. Un solo acquisto, senza abbonamento, con 14 giorni di prova. <a class="rigo" href="mailto:info@tsraudio.com?subject=Avvisatemi%20all%27uscita%20di%20NUCLEO">Scrivici</a> e ti avvisiamo noi.</p></details></div>
+  <div class="domande"><details><summary>Posso tenerlo sul bus mentre registro?</summary><p>Sì. Il ritardo è di 3,1 ms a 48 kHz, uguale con qualunque regolazione, e il DAW lo compensa.</p></details><details><summary>Con Character a 0 il suono cambia?</summary><p>Da Character no: quello che esce è identico a quello che entra. Lavorano solo gli altri comandi, se li usi.</p></details><details><summary>È per il mix o per il master?</summary><p>Per tutti e due. Sul mix bus lo tieni mentre mixi. Quando il brano va da chi fa il mastering accendi Premaster: stesso suono, Push a zero, picco vero sotto −3 dBTP. I tuoi valori tornano quando la spegni.</p></details><details><summary>Funziona su Windows?</summary><p>Non ancora. NUCLEO è per macOS 11 o successivo, su Apple silicon e Intel, in VST3, AU e AAX.</p></details><details><summary>Quanto costa e quando esce?</summary><p>È in arrivo, e il prezzo lo diciamo il giorno dell'uscita. Un solo acquisto, senza abbonamento, con 14 giorni di prova. <a class="rigo" href="mailto:info@tsraudio.com?subject=Avvisatemi%20all%27uscita%20di%20NUCLEO">Scrivici</a> e ti avvisiamo noi.</p></details></div>
 </section>
 
 <section class="contatti pagina" id="contatti" aria-labelledby="titolo-contatti">

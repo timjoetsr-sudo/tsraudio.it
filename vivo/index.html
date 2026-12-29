@@ -10,16 +10,15 @@ html, body { height: 100%; overflow: hidden; background: #060607; cursor: defaul
 #n { position: absolute; left: 0; top: 0; width: 616px; height: 880px; overflow: hidden; opacity: 0; transition: opacity .35s ease-out; }
 .pronto #n { opacity: 1; }
 #n > * { position: absolute; }
-#n { --ink: #d6d6d5; --ink2: #adadad; --ink3: #888888; --tacca: #bcbcbb; --tacchina: #8f8f8e; --cifre: #c9c9c8; --nome: #c6c6c5; --spv: #dddddc; --db: #b2b2b1;
+#n { --ink: #cbcbca; --ink2: #adadad; --ink3: #7e7e7e; --tacca: #bcbcbb; --tacchina: #8f8f8e; --cifre: #c9c9c8; --nome: #c6c6c5; --spv: #dddddc; --db: #b2b2b1;
 --tasto: #b5b5b5; --tastoSu: #d2d2d1; --tastoGiu: #8e8e8e; --tastoOn: #e2e1e0; --led: #f1f0ee; --alone: rgba(255, 255, 255, .34); --indice: #e7e6e4; --indiceOrlo: 0 0 3px rgba(255, 255, 255, .32); --fuoco: rgba(255, 255, 255, .5); --pollice: #cbcbca; --pollicione: #f1f0ee; --riga: #333; }
-#n .p { --halo: var(--d-halo, transparent); --ink: var(--d-ink, #1b1a18); --ink2: var(--d-ink2, #2b2926); --ink3: var(--d-ink3, #4a443c); --tacca: var(--d-tacca, #1b1a18); --tacchina: var(--d-tacchina, #35322d); --cifre: var(--d-cifre, #1b1a18); --nome: var(--d-nome, #1b1a18); --spv: var(--d-spv, #151412); --db: var(--d-db, #2b2926);
---tasto: var(--d-tasto, #1b1a18); --tastoSu: var(--d-tastoSu, #000); --tastoGiu: var(--d-tastoGiu, #655f57); --tastoOn: var(--d-tastoOn, #100f0e); --fuoco: rgba(0, 0, 0, .55); --pollice: var(--d-pollice, #1b1a18); --pollicione: var(--d-pollicione, #000); --riga: var(--d-riga, #b9b3a8); }
-#marchio, #estremi text, #incise, #spv text, .tasto svg, .qual:not([aria-pressed=true]) svg, #tema svg { opacity: calc(1 - var(--giu, 0) * var(--notte, 1)); }
-.sfila :is(#testa, #marchio, #estremi, #incise, #spv, .tasto svg, .qual:not([aria-pressed=true]) svg, #tema svg) { filter: drop-shadow(0 0 2.6px var(--halo, transparent)); }
+#n .p { --halo: var(--d-halo, transparent); --ink: var(--d-ink, #1b1a18); --ink2: var(--d-ink2, #2b2926); --ink3: var(--d-ink3, #655f57); --tacca: var(--d-tacca, #1b1a18); --tacchina: var(--d-tacchina, #35322d); --cifre: var(--d-cifre, #1b1a18); --nome: var(--d-nome, #1b1a18); --spv: var(--d-spv, #151412); --db: var(--d-db, #2b2926);
+--tasto: var(--d-tasto, #2b2926); --tastoSu: var(--d-tastoSu, #000); --tastoGiu: var(--d-tastoGiu, #655f57); --tastoOn: var(--d-tastoOn, #100f0e); --fuoco: rgba(0, 0, 0, .55); --pollice: var(--d-pollice, #1b1a18); --pollicione: var(--d-pollicione, #000); --riga: var(--d-riga, #b9b3a8); }
+#incise text, .tasto text, .qual text, #spv text { paint-order: stroke; stroke: var(--halo, transparent); stroke-width: 2px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.qual[aria-pressed=true] text { stroke: transparent; }
 .due::before, .due::after { content: ''; position: absolute; left: 0; top: 0; width: 100%; height: 100%; background-repeat: no-repeat; background-position: inherit; }
 .due::after, #fondo_p { opacity: var(--m, 0); }
 #ombra::before, #filo::before { opacity: calc(1 - var(--m, 0)); }
-#ombra, #filo { isolation: isolate; } #ombra::after, #filo::after { mix-blend-mode: plus-lighter; }
 #n:not(.na) #fondo, #n:not(.pl) #fondo_p, #n:not(.na) .due::before, #n:not(.pl) .due::after { display: none; }
 .sfila #fondo_p, .sfila .due::after, .sfila #ombra::before, .sfila #filo::before { will-change: opacity; }
 #alba { left: 0; top: 0; width: 760px; height: 760px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 244, 228, .46), rgba(255, 244, 228, .16) 55%, rgba(255, 244, 228, 0)); pointer-events: none; display: none; will-change: transform, opacity; }
@@ -36,24 +35,23 @@ text { font-family: -apple-system, 'SF Pro Text', 'Helvetica Neue', sans-serif; 
 .val { font-weight: 400; fill: #dddddc; transition: fill .15s; }
 .uni { font-size: 10px; font-weight: 570; fill: #aaaaa9; }
 #filo { left: 476px; bottom: 260px; width: 36px; height: 0; background-position: 0 100%; -webkit-mask-image: linear-gradient(transparent, #000 14px); mask-image: linear-gradient(transparent, #000 14px); }
-#filo::before { background-image: url(luce_spinta.webp); background-size: 36px 348px; } #filo::after { background-image: url(luce_spinta_p.webp); background-size: 36px 348px; }
+#filo::before { background-image: url(luce_spinta.webp?v=1513a048); background-size: 36px 348px; } #filo::after { background-image: url(luce_spinta_p.webp?v=1513a048); background-size: 36px 348px; }
 #ombra { left: 444px; top: 0; width: 128px; height: 108px; pointer-events: none; }
-#ombra::before { background-image: url(ombra.webp); background-size: 128px 108px; } #ombra::after { background-image: url(ombra_p.webp); background-size: 128px 108px; }
+#ombra::before { background-image: url(ombra.webp?v=1513a048); background-size: 128px 108px; } #ombra::after { background-image: url(ombra_p.webp?v=1513a048); background-size: 128px 108px; }
 #cursore { left: 468px; top: 0; width: 80px; height: 48px; pointer-events: none; }
-#cursore b { position: absolute; left: 39.3px; top: 23.1px; width: 29.4px; height: 1.8px; z-index: 1; background: var(--led); opacity: var(--mezzo, 0); }
-#cursore::before { background-image: url(cursore.webp); background-size: 80px 48px; } #cursore::after { background-image: url(cursore_p.webp); background-size: 80px 48px; }
+#cursore::before { background-image: url(cursore.webp?v=1513a048); background-size: 80px 48px; } #cursore::after { background-image: url(cursore_p.webp?v=1513a048); background-size: 80px 48px; }
 #presa { left: 471px; top: 0; width: 74px; height: 44px; border-radius: 8px; cursor: ns-resize; touch-action: none; }
 #corsa { left: 480px; top: 280px; width: 96px; height: 332px; }
 #manopola { left: 40px; top: 235px; width: 370px; height: 370px; border-radius: 50%; cursor: ns-resize; touch-action: none; }
 #denti { left: 80px; top: 275px; width: 290px; height: 290px; background-position: -80px -275px;
--webkit-mask-image: radial-gradient(closest-side, transparent 95.17%, #000 95.52%, #000 98.07%, transparent 98.55%); mask-image: radial-gradient(closest-side, transparent 95.17%, #000 95.52%, #000 98.07%, transparent 98.55%); }
-#denti::before { background-image: url(fondo.webp); background-size: 616px 880px; } #denti::after { background-image: url(fondo_p.webp); background-size: 616px 880px; }
+-webkit-mask-image: radial-gradient(closest-side, transparent 91.8%, #000 92.2%, #000 97.2%, transparent 97.6%); mask-image: radial-gradient(closest-side, transparent 91.8%, #000 92.2%, #000 97.2%, transparent 97.6%); }
+#denti::before { background-image: url(fondo.webp?v=1513a048); background-size: 616px 880px; } #denti::after { background-image: url(fondo_p.webp?v=1513a048); background-size: 616px 880px; }
 #indice { left: 225px; top: 420px; width: 0; height: 0; }
-#indice i { position: absolute; left: 127.7px; top: -1.2px; width: 8.7px; height: 2.4px; border-radius: 1.2px; background: var(--indice); box-shadow: inset var(--lx, 0) var(--ly, .5px) .5px rgba(0, 0, 0, .42), var(--indiceOrlo); }
+#indice i { position: absolute; left: 123px; top: -1.2px; width: 7.2px; height: 2.4px; border-radius: 1.2px; background: var(--indice); box-shadow: var(--indiceOrlo); }
 .mis { left: 424px; width: 132px; height: 3px; pointer-events: none; }
 .mis::before { content: ''; position: absolute; left: 0; top: .5px; width: 132px; height: 2px; border-radius: 1px; background: #2f2f2e; }
 .mis u { position: absolute; left: -8px; top: -8px; width: 150px; height: 19px; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 9px); mask-image: linear-gradient(90deg, transparent, #000 9px); }
-.mis u i { position: absolute; left: 8px; top: 9px; width: 132px; height: 1px; border-radius: .5px; background: rgba(255, 255, 255, .108); box-shadow: 0 0 7px 1.6px rgba(255, 255, 255, .2); transform: translateX(-132px); }
+.mis u i { position: absolute; left: 8px; top: 9px; width: 132px; height: 1px; border-radius: .5px; background: rgba(255, 255, 255, .2); box-shadow: 0 0 7px 1.6px rgba(255, 255, 255, .24); transform: translateX(-132px); }
 .mis b { position: absolute; left: 0; top: 0; width: 132px; height: 3px; border-radius: 1.5px; overflow: hidden; }
 .mis b i { position: absolute; left: 0; top: 0; width: 132px; height: 3px; border-radius: 1.5px; background: #e9e8e6; transform: translateX(-132px); }
 .num { top: 682px; width: 74.6px; height: 78px; cursor: ns-resize; touch-action: none; }
@@ -65,22 +63,22 @@ button { -webkit-appearance: none; appearance: none; border: 0; background: none
 .tasto { top: 796px; height: 36px; border-radius: 9px; transition: opacity .25s; }
 .tasto svg { position: absolute; left: 0; top: 0; }
 .tasto text { font-size: 12px; font-weight: 660; fill: var(--tasto); transition: transform .14s; }
-.tasto i { position: absolute; left: 16.3px; top: 15.3px; width: 5.4px; height: 5.4px; border-radius: 50%; background: radial-gradient(circle at 50% 46%, rgba(255, 255, 255, .18), rgba(0, 0, 0, .16) 72%), var(--led); box-shadow: 0 0 0 .8px rgba(8, 8, 8, .8), 0 0 7px 1.2px var(--alone); opacity: 0; transition: opacity .14s; }
+.tasto i { position: absolute; left: 16.3px; top: 15.3px; width: 5.4px; height: 5.4px; border-radius: 50%; background: var(--led); box-shadow: 0 0 0 1.2px #050505, 0 0 8px 1.5px var(--alone); opacity: 0; transition: opacity .14s; }
 .tasto:hover text { fill: var(--tastoSu); } .tasto:active text { fill: var(--tastoGiu); }
 .tasto[aria-pressed=true] text { fill: var(--tastoOn); transform: translateX(6px); } .tasto[aria-pressed=true] i { opacity: 1; }
 .qual { top: 801px; width: 32px; height: 26px; }
 .qual svg { position: absolute; left: 0; top: 0; }
 .qual i { position: absolute; left: -8px; top: -9px; width: 48px; height: 44px; opacity: 0; transition: opacity .14s; pointer-events: none; }
-.qual i::before { background-image: url(scelto.webp); background-size: 144px 44px; } .qual i::after { background-image: url(scelto_p.webp); background-size: 144px 44px; }
+.qual i::before { background-image: url(scelto.webp?v=1513a048); background-size: 144px 44px; } .qual i::after { background-image: url(scelto_p.webp?v=1513a048); background-size: 144px 44px; }
 .qual text { font-size: 12px; font-weight: 660; fill: var(--tasto); }
 .qual:hover text { fill: var(--tastoSu); } .qual[aria-pressed=true] text { fill: #f1f0ee; } .qual[aria-pressed=true] i { opacity: 1; }
 #spv .val { font-size: 30px; font-weight: 380; fill: var(--spv); }
-#testa text, #marchio text, #estremi text, #incise text, #incise rect { transition: none; }
-#n.voltando :is(#testa text, #marchio text, #estremi text, #incise text, #incise rect, .tasto text, .qual:not([aria-pressed=true]) text, #spv text, #spv tspan, #tema .cassa) { transition: fill .22s ease, stroke .22s ease; }
+#incise text, #incise rect { transition: none; }
+#n.voltando :is(#incise text, #incise rect, .tasto text, .qual:not([aria-pressed=true]) text, #spv text, #spv tspan, #tema .cassa) { transition: fill .22s ease, stroke .22s ease; } #incise.solco, #spv.p, .tasto.p svg, .qual.p:not([aria-pressed=true]) svg, #tema.p svg { filter: drop-shadow(.25px .7px 0 rgba(255, 255, 255, .42)); }
 #lufs { left: 40px; top: 84px; width: 340px; height: 74px; border-radius: 12px; }
 #lufs text { font-size: 31px; font-weight: 380; fill: #e2e1e0; }
 #filo, #scala, #spv, .num { transition: opacity .25s; } #cursore { transition: filter .25s; }
-.consegna #filo, .consegna #scala { opacity: .3; } .consegna #cursore { filter: grayscale(calc(.8 * var(--m, 0))) brightness(calc(.5 + .4 * var(--m, 0))); } .consegna #spv { opacity: .55; }
+.consegna #filo, .consegna #scala { opacity: .3; } .consegna #cursore { filter: brightness(.5); } .cp.consegna #cursore { filter: grayscale(.8) brightness(.9); } .consegna #spv { opacity: .55; }
 .consegna #presa, .consegna #corsa, .consegna [data-k=clipThr], .consegna [data-k=ceiling], .consegna .match { pointer-events: none; }
 .consegna [data-k=clipThr], .consegna .match { opacity: .45; } .consegna .match i { opacity: 0; } .consegna .match text { fill: var(--tasto); transform: none; }
 #tema { left: 516px; top: 26px; width: 72px; height: 48px; border-radius: 6px; cursor: ns-resize; touch-action: none; }
@@ -89,11 +87,27 @@ button { -webkit-appearance: none; appearance: none; border: 0; background: none
 #angolo:hover, #angolo.preso { opacity: 1; }
 [tabindex]:focus, button:focus { outline: none; }
 .tastiera [tabindex]:focus, .tastiera button:focus { outline: 1px solid var(--fuoco); outline-offset: 2px; }
+#grande text, #nomek text, #grv text { fill: var(--nome); }
+.q, .s, .gr-s, #scala, #lufs text, .num .val, .num .uni, .num .nome, .num .riga, .tasto svg, .qual { transition: opacity .32s ease, transform .42s cubic-bezier(.25, .8, .3, 1); }
+.s, .gr-s { opacity: 0; }
+[data-su=alto] .s-alto, [data-su=manopola] .s-manopola, [data-su=manopola] .gr-s, .lavora .gr-s { opacity: 1; }
+[data-su=alto] .q-alto { opacity: 0; }
+#lufs text:nth-of-type(2) { opacity: 0; } [data-su=alto] #lufs text:nth-of-type(2) { opacity: 1; }
+#scala text { opacity: 0; transition: opacity .32s ease; } #scala rect { opacity: .28; transition: opacity .32s ease; }
+[data-su=spinta] #scala text, [data-su=spinta] #scala rect { opacity: 1; }
+.num .val, .num .uni, .num .riga { opacity: 0; } .num .nome { transform: translateY(17px); opacity: .75; }
+.num.mod .nome, [data-su=basso] .num .nome { transform: none; opacity: 1; }
+.num.mod .val, .num.mod .riga, [data-su=basso] .num .val, [data-su=basso] .num .uni, [data-su=basso] .num .riga { opacity: 1; }
+.num:nth-of-type(2) * { transition-delay: 20ms; } .num:nth-of-type(3) * { transition-delay: 40ms; } .num:nth-of-type(4) * { transition-delay: 60ms; } .num:nth-of-type(5) * { transition-delay: 80ms; } .num:nth-of-type(6) * { transition-delay: 100ms; } .num:nth-of-type(7) * { transition-delay: 120ms; }
+.tasto[aria-pressed=false] svg { opacity: .42; } [data-su=tasti] .tasto svg { opacity: 1; }
+.qual[aria-pressed=false] { opacity: 0; } [data-su=tasti] .qual { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .q, .s, .num *, .tasto svg, .qual { transition: none; } }
 #angolo{display:none}html,body{background:transparent}</style>
 </head>
 <body>
 <main id="n">
   <img id="fondo" alt="" draggable="false" decoding="sync"><img id="fondo_p" alt="" draggable="false" decoding="sync">
+  <canvas id="firmamento" class="muto" style="left:0;top:0;width:616px;height:880px"></canvas>
   <canvas id="arco" class="strato"></canvas>
   <canvas id="gr" class="strato"></canvas>
   <canvas id="stelle" class="strato"></canvas>
@@ -106,45 +120,43 @@ button { -webkit-appearance: none; appearance: none; border: 0; background: none
   <i id="ombra" class="strato due"></i>
   <i id="filo" class="luce due"></i>
   <svg id="scritte" class="muto" style="left:0;top:0" width="616" height="880" viewBox="0 0 616 880" aria-hidden="true">
-    <g class="lab"><text x="60" y="143">Integrata LUFS</text><text x="172" y="143">Breve LUFS</text><text x="284" y="143">Picco dBTP</text>
-      <text x="396" y="108">In</text><text x="396" y="125">Out</text><text x="396" y="142">GR</text></g>
-    <text class="m" x="225" y="476" font-size="15" font-weight="570" fill="#d7d7d6">Character</text>
-    <text class="e" x="218.4" y="342" font-size="11" font-weight="570" fill="#cecdcd">GR</text>
-  </svg>
-  <svg id="testa" class="muto" data-g="nome" style="left:30px;top:34px" width="120" height="32" viewBox="30 34 120 32" aria-hidden="true">
-    <text x="37.9" y="57" font-size="20" font-weight="640" letter-spacing="2.4" style="fill:var(--ink)">NUCLEO</text></svg>
-  <svg id="marchio" class="muto" data-g="marchio" style="left:510px;top:26px;--giu:.13" width="60" height="48" viewBox="510 26 60 48" aria-hidden="true">
-    <g transform="translate(521.4 36) scale(.0692308) translate(-70 -60)" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-weight="700">
-      <text x="70" y="318" font-size="290" letter-spacing="-8" style="font-family:inherit;fill:var(--ink)">TSR</text><text x="80" y="432" font-size="96" textLength="540" lengthAdjust="spacing" style="font-family:inherit;fill:var(--ink2)">AUDIO</text></g></svg>
-  <svg id="estremi" class="muto" data-g="manopola" style="left:40px;top:548px" width="380" height="28" viewBox="40 548 380 28" aria-hidden="true"><text style="--giu:.08;fill:var(--ink2)" class="e" x="91" y="565" font-size="12" font-weight="570">Pulito</text><text style="--giu:.17;fill:var(--ink2)" x="359" y="565" font-size="12" font-weight="570">Denso</text></svg>
-  <svg id="incise" class="muto" data-g="spinta" style="left:0;top:0;--giu:.18" width="616" height="880" viewBox="0 0 616 880" aria-hidden="true">
-    <text class="m" x="508" y="265" font-size="15" font-weight="640" style="fill:var(--nome)">Spinta</text>
+    <g class="lab"><g class="q q-alto"><text x="60" y="143">LUFS</text><text x="284" y="143">dBTP</text></g>
+      <g class="s s-alto"><text x="60" y="143">Integrated LUFS</text><text x="172" y="143">Short LUFS</text><text x="284" y="143">Peak dBTP</text><text x="396" y="108">In</text><text x="396" y="125">Out</text><text x="396" y="142">GR</text></g></g>
+    </svg>
+  <svg id="nomek" class="muto" data-y="420" style="left:0;top:0" width="616" height="880" viewBox="0 0 616 880" aria-hidden="true"><text class="m" x="225" y="476" font-size="15" font-weight="570">Character</text><text class="e gr-s" x="218.4" y="342" font-size="11" font-weight="570">GR</text></svg>
+  <svg id="incise" class="muto" style="left:0;top:0" width="616" height="880" viewBox="0 0 616 880" aria-hidden="true">
+    <text data-y="50" x="37.9" y="57" font-size="20" font-weight="640" letter-spacing="2.4" style="fill:var(--ink)">NUCLEO</text>
+    <g data-y="50" transform="translate(521.4 36) scale(.0692308) translate(-70 -60)" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-weight="700">
+      <text x="70" y="318" font-size="290" letter-spacing="-8" style="font-family:inherit;fill:var(--ink)">TSR</text><text x="80" y="432" font-size="96" textLength="540" lengthAdjust="spacing" style="font-family:inherit;fill:var(--ink2)">AUDIO</text></g>
+    <g class="s s-manopola" data-y="590" font-size="12" font-weight="570" style="fill:var(--ink2)"><text class="e" x="94" y="595">Clean</text><text x="356" y="595">Dense</text></g>
+    <text data-y="260" class="m" x="508" y="265" font-size="15" font-weight="640" style="fill:var(--nome)">Push</text>
     <g id="scala"></g>
   </svg>
 
   <div id="corsa"></div>
-  <i id="cursore" class="strato due"><b></b></i>
-  <svg id="spv" class="strato muto" data-g="spinta" style="left:440px;top:210px;--giu:.15" width="136" height="44" viewBox="440 210 136 44" aria-hidden="true"><text class="m" x="508" y="243"><tspan class="val">4,8</tspan><tspan class="lab" dx="3" style="font-size:12px;fill:var(--db)">dB</tspan></text></svg>
+  <i id="cursore" class="strato due"></i>
+  <svg id="spv" class="strato muto" data-y="232" style="left:440px;top:210px" width="136" height="44" viewBox="440 210 136 44" aria-hidden="true"><text class="m" x="508" y="243"><tspan class="val">4.8</tspan><tspan class="lab" dx="3" style="font-size:12px;fill:var(--db)">dB</tspan></text></svg>
 
-  <svg id="grande" class="strato muto" style="left:95px;top:330px" width="260" height="124" viewBox="95 330 260 124" aria-hidden="true">
-    <g transform="translate(225 420) scale(.8333333) translate(-308 -330)"><text id="cifra" class="m" x="307.9" y="354" font-size="118" font-weight="215" letter-spacing="-3" fill="#dbdada">50</text></g></svg>
-  <svg id="grv" class="strato muto" style="left:220px;top:330px" width="44" height="16" viewBox="220 330 44 16" aria-hidden="true"><text x="224.4" y="342" font-size="11" font-weight="570" fill="#d6d6d5">0,0</text></svg>
+  <svg id="grande" class="strato muto" data-y="420" style="left:95px;top:330px" width="260" height="124" viewBox="95 330 260 124" aria-hidden="true">
+    <g transform="translate(225 420) scale(.8333333) translate(-308 -330)"><text id="cifra" class="m" x="307.9" y="354" font-size="118" font-weight="215" letter-spacing="-3">50</text></g></svg>
+  <svg id="grv" class="strato muto gr-s" data-y="420" style="left:220px;top:330px" width="44" height="16" viewBox="220 330 44 16" aria-hidden="true"><text x="224.4" y="342" font-size="11" font-weight="570">0.0</text></svg>
   <button id="lufs" type="button"><svg class="strato" width="340" height="74" viewBox="40 84 340 74" aria-hidden="true"><text x="58.5" y="124">–</text><text x="170.5" y="124">–</text><text x="282.5" y="124">–</text></svg></button>
 
   <div id="manopola" data-k="character"></div>
   <div id="presa" data-k="push"></div>
-  <div id="tema" data-g="marchio" style="--giu:.13"><svg width="72" height="48" viewBox="516 26 72 48" aria-hidden="true"><g transform="translate(565.0154 36.6923) scale(.0692308)">
+  <div id="tema" data-y="50"><svg width="72" height="48" viewBox="516 26 72 48" aria-hidden="true"><g transform="translate(565.0154 36.6923) scale(.0692308)">
     <rect x="53" width="14" height="360" rx="7" style="fill:var(--ink3)"/><rect id="sotto" x="53" y="150" width="14" height="210" rx="7" style="fill:var(--ink2)"/>
     <g style="fill:var(--ink3)"><rect x="110" y="2" width="60" height="10" rx="5"/><rect x="110" y="62" width="36" height="10" rx="5"/><rect x="110" y="122" width="36" height="10" rx="5"/><rect x="110" y="176" width="60" height="10" rx="5"/><rect x="110" y="232" width="36" height="10" rx="5"/><rect x="110" y="290" width="36" height="10" rx="5"/><rect x="110" y="348" width="60" height="10" rx="5"/></g>
     <g id="pollice"><rect class="cassa" width="120" height="58" rx="16"/><rect x="18" y="24" width="84" height="10" rx="3" style="fill:var(--riga)"/></g></g></svg></div>
-  <div id="angolo" data-g="tasti"><svg width="38" height="38" viewBox="578 842 38 38"><path d="M611.5 851a30 30 0 0 1-24.5 24.5" fill="none" style="stroke:var(--ink)" stroke-width="1.4" stroke-linecap="round" opacity=".75"/></svg></div>
+  <div id="angolo" data-y="861"><svg width="38" height="38" viewBox="578 842 38 38"><path d="M611.5 851a30 30 0 0 1-24.5 24.5" fill="none" style="stroke:var(--ink)" stroke-width="1.4" stroke-linecap="round" opacity=".75"/></svg></div>
   <i id="alba" class="muto"></i>
   <canvas id="polvere" class="muto"></canvas>
 </main>
 <script>(()=>{const a={};window.NUCLEO_TEMA=new URLSearchParams(location.search).get('tema')||'0';
 window.__JUCE__={backend:{emitEvent(n,d){try{parent!==window&&parent.nucleoDice&&parent.nucleoDice(n,JSON.parse(JSON.stringify(d||{})))}catch(e){}},addEventListener(n,f){(a[n]=a[n]||[]).push(f)}}};
 window.nucleoSente=(n,d)=>(a[n]||[]).forEach(f=>f(d));
+addEventListener('pointerleave',e=>{e.pointerType==='touch'&&e.stopImmediatePropagation()},true);
 addEventListener('wheel',e=>e.stopImmediatePropagation(),{capture:true,passive:true})})();</script>
-<script src="nucleo.js?v=1"></script>
+<script src="nucleo.js?v=1513a048"></script>
 </body>
 </html>

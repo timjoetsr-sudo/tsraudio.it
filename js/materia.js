@@ -1,4 +1,4 @@
-/* La materia del sito: 0 = nanotubi di carbonio, 1 = platino-iridio. La muove il fader del logo, come in NUCLEO; film, campo e finestra viva leggono da qui. */
+/* La materia del sito: 0 = nanotubi di carbonio, 1 = ceramica bianca. La muove il fader del logo, come in NUCLEO; film, campo e finestra viva leggono da qui. */
 (() => {
   const R = document.documentElement, SOGLIA = .56, fermo = matchMedia('(prefers-reduced-motion: reduce)');      // sopra la soglia il fondo è abbastanza chiaro da volere l'inchiostro scuro
   const leggi = () => { try { const v = parseFloat(localStorage.getItem('materia')); return v >= 0 && v <= 1 ? v : 0; } catch { return 0; } };
@@ -13,7 +13,7 @@
     if (Math.abs(meta - m) < .0015 && Math.abs(V) < .02) { m = meta; V = 0; giro = 0; } else giro = requestAnimationFrame(passo); m = Math.min(1, Math.max(0, m)); veste();
   }
   const tema = document.querySelector('meta[name=theme-color]');
-  const nome = q => q <= .02 ? 'Nanotubi di carbonio' : q >= .98 ? 'Platino-iridio' : `Fusione: ${Math.round(q * 100)} % platino`;
+  const nome = q => q <= .02 ? 'Nanotubi di carbonio' : q >= .98 ? 'Ceramica bianca' : `Fusione: ${Math.round(q * 100)} % ceramica`;
   const fader = (() => {
     const F = document.querySelector('.fader'); if (!F) return null; const cassa = F.querySelector('.pollice'), detto = document.querySelector('.materia'), CORSA = 58, calamita = q => q < .06 ? 0 : q > .94 ? 1 : q; let y0 = 0, t0 = 0, strada = 0, capo = 1, spinta = 0; const o = { tiene: false, disegna };
     function disegna () { const t = o.tiene ? meta : m; cassa.setAttribute('transform', `translate(0 ${(14 + 274 * t + spinta).toFixed(1)})`); F.setAttribute('aria-valuenow', Math.round(meta * 100)); F.setAttribute('aria-valuetext', nome(meta)); if (detto) detto.textContent = nome(meta); }
