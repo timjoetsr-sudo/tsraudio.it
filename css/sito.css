@@ -83,7 +83,7 @@ p .rigo{display:inline;min-height:0}
 .apri{display:none;min-width:64px;min-height:44px;background:none;border:0;font-size:16px;font-weight:520;cursor:pointer;text-align:right;padding:0}
 
 /* ---------------------------------------------------------------- il film: parola e strumento, che si gira e si accende */
-.film{position:relative;height:360vh}
+.film{position:relative;height:calc(100svh + 1240px)}      /* corsa fissa in pixel: uno slancio di 1200 px non supera la finestra mentre il film va */
 .film .scena{position:sticky;top:0;height:100vh;height:100svh;overflow:clip;background:var(--fondo)}
 .quadro{--l:min(177.78svh,114.8vw);position:absolute;left:50%;top:50%;width:var(--l);aspect-ratio:16/9;transform:translate(-50%,-50%)}
 @supports (width:round(up,1px,1px)){.quadro{--q:round(up,var(--l),16px);width:var(--q);left:round(down,50% - var(--q)/2,1px);top:round(down,50% - var(--q)*9/32,1px);transform:none}}      /* bordi su pixel interi: a metà pixel le due foto sovrapposte farebbero un filo scuro */
@@ -95,15 +95,16 @@ p .rigo{display:inline;min-height:0}
 :root.chiaro .buio{display:none}
 .js .film:not(.accesa) .quadro>picture:not(.buio){opacity:0}
 .js .film:not(.accesa) .quadro>.buio{opacity:1}
-.quadro canvas{opacity:0}
+.quadro canvas{opacity:0;transition:opacity .18s}
 .gira .quadro canvas{opacity:1}
-.quadro .arrivo{opacity:0;transition:opacity .25s}
+.quadro .arrivo{opacity:0;transition:opacity .2s}
 .fine .quadro .arrivo.n.ok{opacity:1}
 .fine .quadro .arrivo.p.ok{opacity:var(--m)}
+.solo-p .fine .quadro .arrivo.n.ok{opacity:0}      /* tutto chiaro: la foto scura non deve accendersi sotto l'altra, farebbe un lampo */
 .accesa .quadro .buio{animation:accende 1.3s cubic-bezier(.5,0,.2,1) .1s both}
 @keyframes accende{from{opacity:1}to{opacity:0}}
-.vivo{position:absolute;left:calc(70% - 29.925%/2);top:calc(52% - 76%/2);width:29.925%;height:76%;opacity:0;visibility:hidden;transition:opacity .5s,visibility 0s .5s}
-.vivo.acceso{opacity:1;visibility:visible;transition:opacity .5s}
+.vivo{position:absolute;left:calc(70% - 29.925%/2);top:calc(52% - 76%/2);width:29.925%;height:76%;opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s}
+.vivo.acceso{opacity:1;visibility:visible;transition:opacity .25s}
 .vivo iframe{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:0 0 1.3% 1.3%/0 0 .91% .91%;background:transparent;color-scheme:normal}
 .vivo .prova{display:none}
 .atto{position:absolute;inset-inline:0;pointer-events:none}
@@ -285,7 +286,7 @@ p .rigo{display:inline;min-height:0}
 @media (max-aspect-ratio:9/10),(max-width:760px) and (max-aspect-ratio:1/1){
   :root{--testa:60px}
   .ombra .parola{--r:780/460;--w:106vw}
-  .film{height:320vh;--testo:258px}
+  .film{--testo:258px}
   /* lo spazio va diviso fra la parola sotto la testata, lo strumento e il testo (--testo): sui telefoni bassi rimpicciolisce lo strumento, non si accavalla niente */
   .quadro{--l:min(101.3vw,52svh,(100svh - 74px - var(--testo))/1.2,(100svh - 136px)/1.618);--su:max(74px - .17*var(--l),min(50svh - var(--l),100svh - var(--testo) - 1.37*var(--l)));aspect-ratio:1/2;top:var(--su);transform:translateX(-50%)}
   @supports (width:round(up,1px,1px)){.quadro{--q:round(up,var(--l),2px);width:var(--q);left:round(down,50% - var(--q)/2,1px);top:round(down,var(--su),1px);transform:none}}
